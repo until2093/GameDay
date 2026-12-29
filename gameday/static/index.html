@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GameDay</title>
+  <meta name="theme-color" content="#e11d2a">
+  <link rel="icon" href="/static/logo.webp">
+  <script>
+    try { var t = JSON.parse(localStorage.getItem("theme")); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img class="logo" src="/static/logo.webp" alt="" width="46" height="46">
+      <h1>Game<span>Day</span></h1>
+    </div>
+    <div class="controls">
+      <label class="field">Plan the next
+        <select id="days">
+          <option value="1">1 day</option>
+          <option value="2">2 days</option>
+          <option value="3">3 days</option>
+          <option value="5">5 days</option>
+          <option value="7">7 days</option>
+          <option value="10">10 days</option>
+          <option value="14">14 days</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="demo"> Sample calendar</label>
+      <button id="refresh" class="icon-button" type="button" title="Refresh" aria-label="Refresh the plan">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12a9 9 0 1 1-2.64-6.36M21 4v5h-5"/></svg>
+      </button>
+      <button id="theme-toggle" class="icon-button" type="button" title="Switch theme" aria-label="Switch between light and dark" aria-pressed="false"></button>
+      <button id="download" class="primary" type="button" disabled>Add to calendar</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <section id="calendar-box">
+        <h2>Your calendar</h2>
+        <p id="calendar-state" class="sub"></p>
+        <form id="link-form" class="search">
+          <input id="link-url" type="text" placeholder="Paste a secret .ics link" autocomplete="off" spellcheck="false" aria-label="Secret calendar link">
+          <button type="submit">Link</button>
+        </form>
+        <p id="link-message" class="hint" role="status"></p>
+        <button id="unlink" type="button" class="link" hidden>Disconnect</button>
+      </section>
+      <section>
+        <h2>Your sports</h2>
+        <ul id="leagues" class="leagues"></ul>
+      </section>
+      <section>
+        <h2>Add a sport</h2>
+        <form id="search-form" class="search">
+          <input id="search" type="search" placeholder="afl, nhl, big bash" autocomplete="off" aria-label="Search ESPN for a league">
+          <button type="submit">Search</button>
+        </form>
+        <p id="search-message" class="hint" role="status"></p>
+        <ul id="results" class="results"></ul>
+      </section>
+    </aside>
+
+    <main>
+      <div id="filters" class="filters" aria-label="Show or hide games by plan"></div>
+      <div id="calendar-note" class="calendar-note" role="status"></div>
+      <p id="status" class="hint" role="status"></p>
+      <ul id="warnings" class="warnings"></ul>
+      <div id="pick-bar" class="pick-bar" hidden></div>
+      <div id="plan" class="plan-list"></div>
+    </main>
+  </div>
+</body>
+</html>
