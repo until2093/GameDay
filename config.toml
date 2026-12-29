@@ -1,0 +1,167 @@
+timezone = "Australia/Melbourne"
+days_ahead = 7
+
+[calendar]
+source = "ics"                                # "ics" or "icloud"
+ics_path = "examples/sample_calendar.ics"
+calendars = []                                # iCloud calendar names to read; empty = all
+ignore_all_day = true
+ignore_free = true
+buffer_minutes = 15
+
+[watch_window]
+weekday = ["06:00", "23:30"]
+weekend = ["07:00", "23:59"]
+
+[replay]
+available_after_minutes = 30
+max_wait_hours = 48
+lookback_hours = 24
+
+[replay.services]
+ESPN = ["ESPN", "ESPN2", "ESPNU", "ESPN+", "ESPNEWS", "ESPN Unlmtd", "ESPN Unlimited", "ABC", "SEC Network", "ACC Network"]
+"Prime Video" = ["Prime Video", "Amazon Prime Video"]
+
+# include: "all" | "national" | "ranked" | "ranked_matchup" | "favourites"
+
+[leagues.nba]
+enabled = true
+teams = []
+include = "national"
+duration_minutes = 150
+replay_minutes = 120
+
+[leagues.nfl]
+enabled = true
+teams = []
+include = "all"
+duration_minutes = 195
+replay_minutes = 150
+
+[leagues.cfb]
+enabled = true
+teams = []
+include = "national"
+duration_minutes = 210
+replay_minutes = 165
+
+[leagues.ncaab]
+enabled = true
+teams = []
+include = "national"
+duration_minutes = 135
+replay_minutes = 105
+
+[leagues.nbl]
+enabled = true
+teams = []
+include = "all"
+duration_minutes = 130
+replay_minutes = 100
+assume_broadcasts = ["ESPN", "9Now"]
+
+[leagues.epl]
+enabled = true
+teams = []
+include = "all"
+duration_minutes = 115
+replay_minutes = 100
+
+[leagues.laliga]
+enabled = true
+teams = []
+include = "all"
+duration_minutes = 115
+replay_minutes = 100
+
+[leagues.seriea]
+enabled = false
+teams = []
+include = "all"
+duration_minutes = 115
+replay_minutes = 100
+
+[leagues.bundesliga]
+enabled = false
+teams = []
+include = "all"
+duration_minutes = 115
+replay_minutes = 100
+
+[leagues.ligue1]
+enabled = false
+teams = []
+include = "all"
+duration_minutes = 115
+replay_minutes = 100
+
+[leagues.ucl]
+enabled = false
+teams = []
+include = "all"
+duration_minutes = 115
+replay_minutes = 100
+
+[leagues.mls]
+enabled = false
+teams = []
+include = "all"
+duration_minutes = 115
+replay_minutes = 100
+
+[leagues.aleague]
+enabled = false
+teams = []
+include = "all"
+duration_minutes = 115
+replay_minutes = 100
+
+# Tennis: teams = player names. Grand Slams only unless majors_only = false.
+# rounds = [] means every main-draw round; e.g. ["Quarterfinal", "Semifinal", "Final"].
+# "ranked" = a seed is playing, "ranked_matchup" = two seeds.
+
+[leagues.atp]
+enabled = false
+teams = []
+include = "ranked_matchup"
+majors_only = true
+draws = ["mens-singles"]
+rounds = []
+duration_minutes = 180
+replay_minutes = 150
+
+[leagues.wta]
+enabled = false
+teams = []
+include = "ranked_matchup"
+majors_only = true
+draws = ["womens-singles"]
+rounds = []
+duration_minutes = 120
+replay_minutes = 100
+
+# Any other ESPN league: find it with  python watch.py --find-league NAME
+# and paste the block it prints here. For example:
+#
+# [leagues.afl]
+# espn = "australian-football/afl"
+# name = "AFL"
+# include = "all"
+# duration_minutes = 170
+
+[leagues.ufc]
+enabled = false
+teams = []
+espn = "mma/ufc"
+name = "UFC"
+format = "events"
+include = "all"
+duration_minutes = 300
+
+[leagues.afl]
+enabled = false
+teams = []
+espn = "australian-football/afl"
+name = "AFL"
+include = "all"
+duration_minutes = 170

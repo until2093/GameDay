@@ -1,0 +1,9 @@
+requests>=2.31
+icalendar>=6.0
+recurring-ical-events>=3.0
+caldav>=1.4
+rich>=13.0
+python-dotenv>=1.0
+fastapi>=0.110
+uvicorn>=0.29
+tomlkit>=0.12
